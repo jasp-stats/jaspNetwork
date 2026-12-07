@@ -19,6 +19,8 @@
 
 #' Network Analysis
 #'
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 NetworkAnalysis <- function(
           data = NULL,
           version = "1",
@@ -90,9 +92,15 @@ NetworkAnalysis <- function(
           tuningParameter = 0.5,
           variableNamesShown = "inNodes",
           variables = list(types = list(), value = list()),
-          weightedNetwork = TRUE) {
+          weightedNetwork = TRUE,
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to NetworkAnalysis must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("NetworkAnalysis has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

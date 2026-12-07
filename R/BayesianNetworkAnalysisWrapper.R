@@ -163,6 +163,8 @@
 #'   \item \code{"inLegend"}: Nodes are labeled with numbers; a legend maps each number to the variable name. Useful when variable names are long.
 #' }
 #' @param variables, Select variables to include as nodes in the network. Continuous (scale) and ordinal variables are accepted. When a grouping variable is present, a difference network is estimated only if all selected variables are ordinal or Blume-Capel; otherwise separate group networks are estimated.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 BayesianNetworkAnalysis <- function(
           data = NULL,
           version = "1",
@@ -251,9 +253,15 @@ BayesianNetworkAnalysis <- function(
           thresholdPriorFamily = "beta-prime",
           thresholdScale = 1,
           variableNamesShown = "inNodes",
-          variables = list(optionKey = "variable", types = list(), value = list())) {
+          variables = list(optionKey = "variable", types = list(), value = list()),
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to BayesianNetworkAnalysis must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("BayesianNetworkAnalysis has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

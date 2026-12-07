@@ -75,8 +75,13 @@ NetworkAnalysis(
   tuningParameter = 0.5,
   variableNamesShown = "inNodes",
   variables = list(types = list(), value = list()),
-  weightedNetwork = TRUE
+  weightedNetwork = TRUE,
+  ...
 )
+}
+\arguments{
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
 Network Analysis

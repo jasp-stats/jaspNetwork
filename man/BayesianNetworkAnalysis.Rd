@@ -92,7 +92,8 @@ BayesianNetworkAnalysis(
   thresholdPriorFamily = "beta-prime",
   thresholdScale = 1,
   variableNamesShown = "inNodes",
-  variables = list(optionKey = "variable", types = list(), value = list())
+  variables = list(optionKey = "variable", types = list(), value = list()),
+  ...
 )
 }
 \arguments{
@@ -311,6 +312,9 @@ Defaults to \code{TRUE}.}
 }}
 
 \item{variables, }{Select variables to include as nodes in the network. Continuous (scale) and ordinal variables are accepted. When a grouping variable is present, a difference network is estimated only if all selected variables are ordinal or Blume-Capel; otherwise separate group networks are estimated.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
 Bayesian Network Analysis estimates the structure and strength of conditional associations among variables in a graphical model.
