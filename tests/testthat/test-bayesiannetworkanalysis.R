@@ -602,8 +602,10 @@ testthat::test_that("Mixed SBM tables and plot agree with the named bgms output"
   # The raw fit retains bgms's native order, so the reference does not reuse
   # JASP's normalization. No particular sampled partition is assumed.
   native <- bgms::extract_sbm(network$easybgmFit$packagefit)
-  expectedMatrix <- native$posterior_mean_coclustering_matrix[names(dataset), names(dataset)]
-  allocationOrder <- match(names(dataset), rownames(native$posterior_mean_coclustering_matrix))
+  nativeMatrix <- native$posterior_mean_coclustering_matrix
+  dimnames(nativeMatrix) <- lapply(dimnames(nativeMatrix), jaspSyntax::decodeColumnNames)
+  expectedMatrix <- nativeMatrix[names(dataset), names(dataset)]
+  allocationOrder <- match(names(dataset), rownames(nativeMatrix))
 
   tables <- results$results$mainContainer$collection
   coclustering <- do.call(rbind, lapply(tables$mainContainer_sbmCoclusteringTable$data, as.data.frame))
@@ -619,6 +621,7 @@ testthat::test_that("Mixed SBM tables and plot agree with the named bgms output"
                     all(c("Var1", "Var2", "value") %in% names(figure$obj$data)), results$state$figures)
   testthat::expect_length(plots, 1L)
   plotData <- plots[[1L]]$obj$data
-  pairs <- cbind(as.character(plotData$Var1), as.character(plotData$Var2))
+  pairs <- cbind(jaspSyntax::decodeColumnNames(as.character(plotData$Var1)),
+                 jaspSyntax::decodeColumnNames(as.character(plotData$Var2)))
   testthat::expect_equal(plotData$value, unname(expectedMatrix[pairs]))
 })
