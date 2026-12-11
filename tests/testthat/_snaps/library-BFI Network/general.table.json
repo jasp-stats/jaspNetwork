@@ -1,0 +1,35 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Sparsity": 0.39666666666666667,
+      "nodes": 25,
+      "nonZero": "181 / 300"
+    }
+  ],
+  "footnotes": [],
+  "name": "mainContainer_generalTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "nodes",
+        "title": "Number of nodes",
+        "type": "integer"
+      },
+      {
+        "name": "nonZero",
+        "title": "Number of non-zero edges",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Sparsity",
+        "title": "Sparsity",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Summary of Network"
+}
