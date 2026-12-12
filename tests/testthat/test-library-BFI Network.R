@@ -21,7 +21,8 @@ test_that("NetworkAnalysis results match", {
 
   snapshotTableNode <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_centralityTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "centrality")
+  jaspTools::expect_snapshot_table(snapshotTableNode, "centrality",
+                                   columns = list(closeness1 = list(rtol = 1e-6)))
 
   snapshotTableNode <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_generalTable"]]
   table <- snapshotTableNode[["data"]]

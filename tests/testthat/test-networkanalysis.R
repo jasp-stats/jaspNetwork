@@ -11,7 +11,6 @@ options$variables <- c("contNormal", "contcor1", "contcor2")
 options$variables.types <- rep("scale", length(options$variables))
 options$centralityTable <- TRUE
 options$clusteringTable <- TRUE
-options$tableLayout <- TRUE
 results <- jaspTools::runAnalysis("NetworkAnalysis", "test.csv", options)
 
 test_that("generalTB table results match", {
@@ -33,10 +32,10 @@ test_that("centralityTB table results match", {
 
 test_that("clusteringTB table results match", {
   table <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_clusteringTable"]][["data"]]
+  # All four coefficients are tied at zero, so compare them by variable name.
+  table <- table[order(vapply(table, `[[`, character(1L), "Variable"), method = "radix")]
   jaspTools::expect_equal_tables(table,
-                      list("contcor1", 0, 0, 0, 0, "contcor2", 0, 0, 0, 0, "contNormal",
-                           0, 0, 0, 0)
-  )
+                      list("contNormal", 0, 0, 0, 0, "contcor1", 0, 0, 0, 0, "contcor2", 0, 0, 0, 0))
 })
 
 options <- jaspTools::analysisOptions("NetworkAnalysis")
