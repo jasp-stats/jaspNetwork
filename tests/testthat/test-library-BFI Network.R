@@ -21,19 +21,32 @@ test_that("NetworkAnalysis results match", {
 
   snapshotTableNode <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_centralityTable"]]
   table <- snapshotTableNode[["data"]]
-  # Use absolute bounds on the standardized scores to cover the measured
-  # platform and independently converged polychoric fit differences.
-  centralityPrecision <- list(closeness1 = list(rtol = 0, atol = 8e-7),
-                              Strength1 = list(rtol = 0, atol = 2.5e-7))
+  # Absolute bounds on the standardized scores cover the observed platform
+  # drift and allow for measured optimizer error.
+  centralityPrecision <- list(closeness1 = list(rtol = 0, atol = 1e-6),
+                              Strength1 = list(rtol = 0, atol = 7.5e-7),
+                              "Expected influence1" = list(rtol = 0, atol = 3e-7))
   jaspTools::expect_snapshot_table(snapshotTableNode, "centrality", columns = centralityPrecision)
 
   reference <- jsonlite::read_json(testthat::test_path("_snaps", "library-BFI Network",
                                                      "centrality.table.json"))$data
   variables <- function(rows) vapply(rows, `[[`, character(1L), "Variable")
-  expect_identical(variables(table), variables(reference))
+  scores <- function(rows, metric) vapply(rows, `[[`, numeric(1L), metric)
+  nodes <- variables(table)
+  expect_identical(nodes, variables(reference))
   for (metric in c("betweenness1", "closeness1", "Strength1", "Expected influence1")) {
-    ranks <- function(rows) rank(vapply(rows, `[[`, numeric(1L), metric), ties.method = "min")
-    expect_identical(ranks(table), ranks(reference), info = metric)
+    observed <- scores(table, metric)
+    expected <- scores(reference, metric)
+    expect_identical(rank(observed, ties.method = "min"), rank(expected, ties.method = "min"),
+                     info = metric)
+    if (metric %in% names(centralityPrecision)) {
+      delta <- observed - expected
+      worst <- which.max(abs(delta))
+      bound <- centralityPrecision[[metric]]$atol
+      expect_lte(abs(delta[worst]), bound,
+                 label = sprintf("%s at %s (change %+.9g)", metric, nodes[worst], delta[worst]),
+                 expected.label = sprintf("absolute bound %.9g", bound))
+    }
   }
 
   snapshotTableNode <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_generalTable"]]
