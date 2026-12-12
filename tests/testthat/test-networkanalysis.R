@@ -93,6 +93,12 @@ for (estimator in estimators) {
   test_that(paste0(estimator, ": Clustering measures per variable table results match"), {
     table    <- results                   [["results"]][["mainContainer"]][["collection"]][["mainContainer_clusteringTable"]][["data"]]
     oldTable <- storedResults[[estimator]][["results"]][["mainContainer"]][["collection"]][["mainContainer_clusteringTable"]][["data"]]
+    if (estimator %in% c("isingFit", "isingSampler", "huge")) {
+      # Tied clustering coefficients can reorder variables across runs.
+      byVariable <- function(rows) rows[order(vapply(rows, `[[`, character(1L), "Variable"), method = "radix")]
+      table <- byVariable(table)
+      oldTable <- byVariable(oldTable)
+    }
     jaspTools::expect_equal_tables(table, jaspTools:::collapseTestTable(oldTable))
   })
 
