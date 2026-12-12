@@ -1,0 +1,222 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Expected influence1": -1.6513292967293334,
+      "Strength1": -1.0579847434448086,
+      "Variable": "A1",
+      "betweenness1": -1.0956574691424186,
+      "closeness1": -1.1411850260516632
+    },
+    {
+      "Expected influence1": 0.1520894075501413,
+      "Strength1": 0.6891440978128576,
+      "Variable": "A2",
+      "betweenness1": 0.5964776183362203,
+      "closeness1": 0.14293706182903634
+    },
+    {
+      "Expected influence1": 0.8236707940196261,
+      "Strength1": -0.3591010976872352,
+      "Variable": "A3",
+      "betweenness1": 1.0195113902058799,
+      "closeness1": 0.5227638925865031
+    },
+    {
+      "Expected influence1": -0.13527050223892517,
+      "Strength1": -1.5022253722770413,
+      "Variable": "A4",
+      "betweenness1": 0.3849607324013904,
+      "closeness1": -0.06326324404349491
+    },
+    {
+      "Expected influence1": 0.7881372310662808,
+      "Strength1": -0.7481610955842818,
+      "Variable": "A5",
+      "betweenness1": -0.03807303946826931,
+      "closeness1": 0.7385283021465687
+    },
+    {
+      "Expected influence1": -0.2404796601006045,
+      "Strength1": -1.3225461625039896,
+      "Variable": "C1",
+      "betweenness1": -1.3071743550772483,
+      "closeness1": -1.1783588070710924
+    },
+    {
+      "Expected influence1": 0.8896873360503241,
+      "Strength1": 1.2222904607000977,
+      "Variable": "C2",
+      "betweenness1": 1.5483036050429546,
+      "closeness1": 0.684116149334563
+    },
+    {
+      "Expected influence1": -0.8037148097518091,
+      "Strength1": -1.7061873870561572,
+      "Variable": "C3",
+      "betweenness1": -1.4129327980446633,
+      "closeness1": -1.1495363527353282
+    },
+    {
+      "Expected influence1": -0.5987035781909177,
+      "Strength1": 1.6492085215641616,
+      "Variable": "C4",
+      "betweenness1": 0.3849607324013904,
+      "closeness1": 0.08556458057247637
+    },
+    {
+      "Expected influence1": -0.9097813788391134,
+      "Strength1": 0.14936187203950374,
+      "Variable": "C5",
+      "betweenness1": 0.5964776183362203,
+      "closeness1": 0.6618338719742695
+    },
+    {
+      "Expected influence1": -1.7761242652495834,
+      "Strength1": -0.2026018546281765,
+      "Variable": "E1",
+      "betweenness1": -1.4129327980446633,
+      "closeness1": -0.47416068081036133
+    },
+    {
+      "Expected influence1": -1.2164844049488304,
+      "Strength1": 1.3889574839411323,
+      "Variable": "E2",
+      "betweenness1": 0.27920228943397546,
+      "closeness1": 1.1076759835039607
+    },
+    {
+      "Expected influence1": 1.1173314750422383,
+      "Strength1": 0.1904214634393283,
+      "Variable": "E3",
+      "betweenness1": 0.49071917536880527,
+      "closeness1": 0.21249108632841265
+    },
+    {
+      "Expected influence1": -0.9710717648644784,
+      "Strength1": 1.30176645474688,
+      "Variable": "E4",
+      "betweenness1": 1.3367867191081246,
+      "closeness1": 1.448591389818771
+    },
+    {
+      "Expected influence1": -0.378319096767164,
+      "Strength1": 1.2885775452450827,
+      "Variable": "E5",
+      "betweenness1": -0.24958992540309916,
+      "closeness1": 1.2154391145561045
+    },
+    {
+      "Expected influence1": 1.7226437227007072,
+      "Strength1": 0.6499001489422012,
+      "Variable": "N1",
+      "betweenness1": -0.3553483683705141,
+      "closeness1": -1.767081917613674
+    },
+    {
+      "Expected influence1": 1.2813683364250472,
+      "Strength1": 0.14592168947461795,
+      "Variable": "N2",
+      "betweenness1": -1.4129327980446633,
+      "closeness1": -2.3398398167312795
+    },
+    {
+      "Expected influence1": 1.4775301154364884,
+      "Strength1": -0.7095024330715681,
+      "Variable": "N3",
+      "betweenness1": 1.1252698331732949,
+      "closeness1": -0.7238336438210484
+    },
+    {
+      "Expected influence1": 1.0152819132345794,
+      "Strength1": 0.26874146899184914,
+      "Variable": "N4",
+      "betweenness1": 1.8655789339451994,
+      "closeness1": 0.5457969825210879
+    },
+    {
+      "Expected influence1": 0.8809227784760518,
+      "Strength1": 0.28389651828778484,
+      "Variable": "N5",
+      "betweenness1": 0.27920228943397546,
+      "closeness1": 0.4670146870863131
+    },
+    {
+      "Expected influence1": -0.06837992192870697,
+      "Strength1": -0.9863472871353662,
+      "Variable": "O1",
+      "betweenness1": -1.4129327980446633,
+      "closeness1": -0.5740211131915229
+    },
+    {
+      "Expected influence1": -0.3842932803573135,
+      "Strength1": -1.3528955503655122,
+      "Variable": "O2",
+      "betweenness1": -0.9898990261750036,
+      "closeness1": -0.5037619904072087
+    },
+    {
+      "Expected influence1": -0.5426781288131866,
+      "Strength1": 1.0905820374188795,
+      "Variable": "O3",
+      "betweenness1": 0.17344384646656053,
+      "closeness1": 0.3229592239320831
+    },
+    {
+      "Expected influence1": 0.5136613042979186,
+      "Strength1": -0.32892815134080333,
+      "Variable": "O4",
+      "betweenness1": 0.27920228943397546,
+      "closeness1": 1.6815491662003264
+    },
+    {
+      "Expected influence1": -0.9856943255194368,
+      "Strength1": -0.04228862750943955,
+      "Variable": "O5",
+      "betweenness1": -0.6726236972727588,
+      "closeness1": 0.07778110008620108
+    }
+  ],
+  "footnotes": [],
+  "name": "mainContainer_centralityTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "Variable",
+        "title": "Variable",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "betweenness1",
+        "overTitle": "Network",
+        "title": "Betweenness",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "closeness1",
+        "overTitle": "Network",
+        "title": "Closeness",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Strength1",
+        "overTitle": "Network",
+        "title": "Strength",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Expected influence1",
+        "overTitle": "Network",
+        "title": "Expected influence",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Centrality measures per variable"
+}
