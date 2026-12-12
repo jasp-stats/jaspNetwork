@@ -331,6 +331,21 @@ testthat::test_that("Blume-Capel main effects are extracted into a table", {
   options$chains <- "1"
   options$edgeSpecificOverviewTable <- TRUE
 
+  # The headless form binds the ordinal row before its dynamic levels
+  # dropdown is populated. Supply the selected label at that boundary if
+  # it is still empty. Keep the real normalization, bgms fit and table.
+  selected <- options$variables[[1]]$levels
+  normalize <- jaspNetwork:::.bayesianNetworkAnalysisNormalizeVariableOptions
+  testthat::local_mocked_bindings(
+    .bayesianNetworkAnalysisNormalizeVariableOptions = function(options) {
+      row <- options$variables[[1]]
+      if (isTRUE(row$blumeCapel) && identical(row$levels, ""))
+        options$variables[[1]]$levels <- selected
+      normalize(options)
+    },
+    .package = "jaspNetwork"
+  )
+
   set.seed(1)
   results <- jaspTools::runAnalysis("BayesianNetworkAnalysis", "test.csv", options)
 

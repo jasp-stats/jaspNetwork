@@ -143,6 +143,15 @@ NetworkAnalysisInternal <- function(jaspResults, dataset, options) {
       groupingVariable <- options[["groupingVariable"]]
     }
 
+    # var() and cor() reject ordered factors. Use their category scores
+    # only for the numeric input checks. The estimator still receives the
+    # original ordered columns for polychoric correlations.
+    if (options[["estimator"]] %in% c("ebicGlasso", "cor", "pcor")) {
+      for (variable in options[["variables"]])
+        if (is.ordered(dataset[[variable]]))
+          dataset[[variable]] <- as.integer(dataset[[variable]])
+    }
+
     # estimator 'mgm' requires some additional checks
     categoricalVars <- NULL
     if (options[["estimator"]] == "mgm" && "c" %in% options[["mgmVariableTypeData"]]) {

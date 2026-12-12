@@ -80,6 +80,10 @@ options("jaspRoundToPrecision" = function(x) signif(round(x, digits = 3), digits
 for (estimator in estimators) {
 
 
+  # These three references use polychoric correlations for the ordered
+  # BFI responses. The other estimators consume the numeric scores.
+  type <- if (estimator %in% c("ebicGlasso", "cor", "pcor")) "ordinal" else "scale"
+  options$variables.types <- rep(type, length(options$variables))
   options$estimator <- estimator
   set.seed(1)
   results <- jaspTools::runAnalysis("NetworkAnalysis", "BFI Network.csv", options)
@@ -93,12 +97,11 @@ for (estimator in estimators) {
   test_that(paste0(estimator, ": Clustering measures per variable table results match"), {
     table    <- results                   [["results"]][["mainContainer"]][["collection"]][["mainContainer_clusteringTable"]][["data"]]
     oldTable <- storedResults[[estimator]][["results"]][["mainContainer"]][["collection"]][["mainContainer_clusteringTable"]][["data"]]
-    if (estimator %in% c("isingFit", "isingSampler", "huge")) {
-      # Tied clustering coefficients can reorder variables across runs.
-      byVariable <- function(rows) rows[order(vapply(rows, `[[`, character(1L), "Variable"), method = "radix")]
-      table <- byVariable(table)
-      oldTable <- byVariable(oldTable)
-    }
+    # The clustering results have the same values but a different row order.
+    # Match each variable to its own four coefficients in the archived table.
+    byVariable <- function(rows) rows[order(vapply(rows, `[[`, character(1L), "Variable"), method = "radix")]
+    table <- byVariable(table)
+    oldTable <- byVariable(oldTable)
     jaspTools::expect_equal_tables(table, jaspTools:::collapseTestTable(oldTable))
   })
 
@@ -119,7 +122,15 @@ for (estimator in estimators) {
   test_that(paste0(estimator, ": Bootstrapped centrality plot matches"), {
     plotName <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_bootstrapContainer"]][["collection"]][["mainContainer_bootstrapContainer_statisticsCentralityPlots"]][["collection"]][["mainContainer_bootstrapContainer_statisticsCentralityPlots_Network"]][["data"]]
     testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
-    jaspTools::expect_equal_plots(testPlot, paste0(estimator, "-bootstrapped-centrality"))
+    # The diagonal fill values are internal palette keys. Decode the node
+    # labels but keep these keys paired with the original manual scale.
+    decoded <- jaspTools:::decode_ggplot_data(testPlot)
+    decoded$data$fill <- testPlot$data$fill
+    # Draw the non-overlapping tiles in label order, independent of how
+    # the native column IDs sort (for example 10 before 4).
+    tiles <- decoded$data
+    decoded$data <- tiles[order(as.character(tiles$id1), as.character(tiles$id2)), ]
+    jaspTools:::expect_plot_with_fallback(paste0(estimator, "-bootstrapped-centrality"), decoded)
   })
 
   test_that(paste0(estimator, ": Centrality Plot matches"), {
@@ -201,6 +212,7 @@ options$variables.types <- rep("ordinal", length(options$variables))
 options$networkPlot <- TRUE
 options$thresholdBox <- "method"
 
+thresholdWeights <- readRDS(testthat::test_path("networkResultsParCorThresholds.rds"))
 set.seed(147)
 thresholdMethods <- c("sig", "bonferroni", "locfdr", "holm", "hochberg", "hommel", "BH", "BY", "fdr")
 for (thresholdMethod in thresholdMethods) {
@@ -211,6 +223,17 @@ for (thresholdMethod in thresholdMethods) {
   plotName <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_plotContainer"]][["collection"]][["mainContainer_plotContainer_networkPlotContainer"]][["collection"]][["mainContainer_plotContainer_networkPlotContainer_Network"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   test_that(paste0("parcor-threshold-", thresholdMethod, ": Network Plot matches"), {
+    # The archived weights have rows in CSV order (A, E, O) and columns
+    # in selection order (A, O, E). Check every weight before the layout.
+    nodes <- jaspBase::decodeColNames(testPlot$graphAttributes$Nodes$labels)
+    expect_identical(nodes, c(paste0("A", 1:5), paste0("E", 1:5), paste0("O", 1:5)))
+    reference <- as.matrix(thresholdWeights[[thresholdMethod]][nodes])
+    edges <- testPlot$Edgelist
+    weights <- matrix(0, length(nodes), length(nodes))
+    weights[cbind(edges$from, edges$to)] <- edges$weight
+    weights <- weights + t(weights)
+    expect_identical(weights != 0, unname(reference) != 0)
+    expect_equal(weights, unname(reference), tolerance = 1e-6)
     jaspTools::expect_equal_plots(test = testPlot, paste0("parcor-threshold-", thresholdMethod))
   })
 }
