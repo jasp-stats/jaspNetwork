@@ -21,8 +21,20 @@ test_that("NetworkAnalysis results match", {
 
   snapshotTableNode <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_centralityTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "centrality",
-                                   columns = list(closeness1 = list(rtol = 1e-6)))
+  # Use absolute bounds on the standardized scores to cover the measured
+  # platform and independently converged polychoric fit differences.
+  centralityPrecision <- list(closeness1 = list(rtol = 0, atol = 8e-7),
+                              Strength1 = list(rtol = 0, atol = 2.5e-7))
+  jaspTools::expect_snapshot_table(snapshotTableNode, "centrality", columns = centralityPrecision)
+
+  reference <- jsonlite::read_json(testthat::test_path("_snaps", "library-BFI Network",
+                                                     "centrality.table.json"))$data
+  variables <- function(rows) vapply(rows, `[[`, character(1L), "Variable")
+  expect_identical(variables(table), variables(reference))
+  for (metric in c("betweenness1", "closeness1", "Strength1", "Expected influence1")) {
+    ranks <- function(rows) rank(vapply(rows, `[[`, numeric(1L), metric), ties.method = "min")
+    expect_identical(ranks(table), ranks(reference), info = metric)
+  }
 
   snapshotTableNode <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_generalTable"]]
   table <- snapshotTableNode[["data"]]
