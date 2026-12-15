@@ -11,7 +11,6 @@ options$variables <- c("contNormal", "contcor1", "contcor2")
 options$variables.types <- rep("scale", length(options$variables))
 options$centralityTable <- TRUE
 options$clusteringTable <- TRUE
-options$tableLayout <- TRUE
 results <- jaspTools::runAnalysis("NetworkAnalysis", "test.csv", options)
 
 test_that("generalTB table results match", {
@@ -33,10 +32,10 @@ test_that("centralityTB table results match", {
 
 test_that("clusteringTB table results match", {
   table <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_clusteringTable"]][["data"]]
+  # All four coefficients are tied at zero, so compare them by variable name.
+  table <- table[order(vapply(table, `[[`, character(1L), "Variable"), method = "radix")]
   jaspTools::expect_equal_tables(table,
-                      list("contcor1", 0, 0, 0, 0, "contcor2", 0, 0, 0, 0, "contNormal",
-                           0, 0, 0, 0)
-  )
+                      list("contNormal", 0, 0, 0, 0, "contcor1", 0, 0, 0, 0, "contcor2", 0, 0, 0, 0))
 })
 
 options <- jaspTools::analysisOptions("NetworkAnalysis")
@@ -51,7 +50,7 @@ options$centralityTable <- TRUE
 options$clusteringTable <- TRUE
 options$variables <- c("A1", "A2", "A3", "A4", "A5")
 options$variables.types <- rep("scale", length(options$variables))
-estimators <- c("ebicGlasso","cor","pcor","isingFit","isingSampler","huge","adalasso")
+estimators <- c("ebicGlasso","cor","pcor","isingFit","isingSampler","huge")
 file <- testthat::test_path("networkResults.rds")
 
 # run the code below to create the .rds object
@@ -77,34 +76,36 @@ file <- testthat::test_path("networkResults.rds")
 # saveRDS(results, file = file)
 storedResults <- readRDS(file)
 
-skip_if_adalasso <- function(estimator) {
-  skip_if(estimator == "adalasso", r"(dependency "parcor" was removed from CRAN so this test is skipped)")
-}
-
 options("jaspRoundToPrecision" = function(x) signif(round(x, digits = 3), digits = 3))
 for (estimator in estimators) {
 
 
+  # These three references use polychoric correlations for the ordered
+  # BFI responses. The other estimators consume the numeric scores.
+  type <- if (estimator %in% c("ebicGlasso", "cor", "pcor")) "ordinal" else "scale"
+  options$variables.types <- rep(type, length(options$variables))
   options$estimator <- estimator
   set.seed(1)
   results <- jaspTools::runAnalysis("NetworkAnalysis", "BFI Network.csv", options)
 
   test_that(paste0(estimator, ": Centrality measures per variable table results match"), {
-    skip_if_adalasso(estimator)
     table    <- results                   [["results"]][["mainContainer"]][["collection"]][["mainContainer_centralityTable"]][["data"]]
     oldTable <- storedResults[[estimator]][["results"]][["mainContainer"]][["collection"]][["mainContainer_centralityTable"]][["data"]]
     jaspTools::expect_equal_tables(table, jaspTools:::collapseTestTable(oldTable))
   })
 
   test_that(paste0(estimator, ": Clustering measures per variable table results match"), {
-    skip_if_adalasso(estimator)
     table    <- results                   [["results"]][["mainContainer"]][["collection"]][["mainContainer_clusteringTable"]][["data"]]
     oldTable <- storedResults[[estimator]][["results"]][["mainContainer"]][["collection"]][["mainContainer_clusteringTable"]][["data"]]
+    # The clustering results have the same values but a different row order.
+    # Match each variable to its own four coefficients in the archived table.
+    byVariable <- function(rows) rows[order(vapply(rows, `[[`, character(1L), "Variable"), method = "radix")]
+    table <- byVariable(table)
+    oldTable <- byVariable(oldTable)
     jaspTools::expect_equal_tables(table, jaspTools:::collapseTestTable(oldTable))
   })
 
   test_that(paste0(estimator, ": Summary of Network table results match"), {
-    skip_if_adalasso(estimator)
     table    <- results                   [["results"]][["mainContainer"]][["collection"]][["mainContainer_generalTable"]][["data"]]
     oldTable <- storedResults[[estimator]][["results"]][["mainContainer"]][["collection"]][["mainContainer_generalTable"]][["data"]]
     jaspTools::expect_equal_tables(table, jaspTools:::collapseTestTable(oldTable))
@@ -113,22 +114,27 @@ for (estimator in estimators) {
   test_that(paste0(estimator, ": Bootstrapped edge plot matches"), {
     if (estimator == "isingSampler")
       skip("Cannot reliably test Bootstrapped edge plot for isingSampler")
-    skip_if_adalasso(estimator)
     plotName <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_bootstrapContainer"]][["collection"]][["mainContainer_bootstrapContainer_EdgeStabilityPlots"]][["collection"]][["mainContainer_bootstrapContainer_EdgeStabilityPlots_Network"]][["data"]]
     testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
     jaspTools::expect_equal_plots(testPlot, paste0(estimator, "-bootstrapped-edges"))
   })
 
   test_that(paste0(estimator, ": Bootstrapped centrality plot matches"), {
-    skip_if_adalasso(estimator)
     plotName <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_bootstrapContainer"]][["collection"]][["mainContainer_bootstrapContainer_statisticsCentralityPlots"]][["collection"]][["mainContainer_bootstrapContainer_statisticsCentralityPlots_Network"]][["data"]]
     testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
-    jaspTools::expect_equal_plots(testPlot, paste0(estimator, "-bootstrapped-centrality"))
+    # The diagonal fill values are internal palette keys. Decode the node
+    # labels but keep these keys paired with the original manual scale.
+    decoded <- jaspTools:::decode_ggplot_data(testPlot)
+    decoded$data$fill <- testPlot$data$fill
+    # Draw the non-overlapping tiles in label order, independent of how
+    # the native column IDs sort (for example 10 before 4).
+    tiles <- decoded$data
+    decoded$data <- tiles[order(as.character(tiles$id1), as.character(tiles$id2)), ]
+    jaspTools:::expect_plot_with_fallback(paste0(estimator, "-bootstrapped-centrality"), decoded)
   })
 
   test_that(paste0(estimator, ": Centrality Plot matches"), {
     skip("Cannot reliably test Centrality Plots")
-    skip_if_adalasso(estimator)
     plotName <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_plotContainer"]][["collection"]][["mainContainer_plotContainer_centralityPlot"]][["data"]]
     testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
     jaspTools::expect_equal_plots(testPlot, paste0(estimator, "-centrality-plot"))
@@ -136,7 +142,6 @@ for (estimator in estimators) {
 
   test_that(paste0(estimator, ": Clustering Plot matches"), {
     skip("Cannot reliably test Clustering Plots")
-    skip_if_adalasso(estimator)
     plotName <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_plotContainer"]][["collection"]][["mainContainer_plotContainer_clusteringPlot"]][["data"]]
     testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
     jaspTools::expect_equal_plots(testPlot, paste0(estimator, "-clustering-plot"))
@@ -145,7 +150,6 @@ for (estimator in estimators) {
   test_that(paste0(estimator, ": Network plot matches"), {
     if (estimator == "isingSampler")
       skip("Cannot reliably test Network plot for isingSampler")
-    skip_if_adalasso(estimator)
     plotName <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_plotContainer"]][["collection"]][["mainContainer_plotContainer_networkPlotContainer"]][["collection"]][["mainContainer_plotContainer_networkPlotContainer_Network"]][["data"]]
     testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
     jaspTools::expect_equal_plots(testPlot, paste0(estimator, "-network-plot"))
@@ -208,6 +212,7 @@ options$variables.types <- rep("ordinal", length(options$variables))
 options$networkPlot <- TRUE
 options$thresholdBox <- "method"
 
+thresholdWeights <- readRDS(testthat::test_path("networkResultsParCorThresholds.rds"))
 set.seed(147)
 thresholdMethods <- c("sig", "bonferroni", "locfdr", "holm", "hochberg", "hommel", "BH", "BY", "fdr")
 for (thresholdMethod in thresholdMethods) {
@@ -218,6 +223,17 @@ for (thresholdMethod in thresholdMethods) {
   plotName <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_plotContainer"]][["collection"]][["mainContainer_plotContainer_networkPlotContainer"]][["collection"]][["mainContainer_plotContainer_networkPlotContainer_Network"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   test_that(paste0("parcor-threshold-", thresholdMethod, ": Network Plot matches"), {
+    # The archived weights have rows in CSV order (A, E, O) and columns
+    # in selection order (A, O, E). Check every weight before the layout.
+    nodes <- jaspBase::decodeColNames(testPlot$graphAttributes$Nodes$labels)
+    expect_identical(nodes, c(paste0("A", 1:5), paste0("E", 1:5), paste0("O", 1:5)))
+    reference <- as.matrix(thresholdWeights[[thresholdMethod]][nodes])
+    edges <- testPlot$Edgelist
+    weights <- matrix(0, length(nodes), length(nodes))
+    weights[cbind(edges$from, edges$to)] <- edges$weight
+    weights <- weights + t(weights)
+    expect_identical(weights != 0, unname(reference) != 0)
+    expect_equal(weights, unname(reference), tolerance = 1e-6)
     jaspTools::expect_equal_plots(test = testPlot, paste0("parcor-threshold-", thresholdMethod))
   })
 }

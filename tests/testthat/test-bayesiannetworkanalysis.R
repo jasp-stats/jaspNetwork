@@ -187,7 +187,6 @@ testthat::test_that("Compare mode is disabled when continuous variables are incl
 # based on https://github.com/jasp-stats/jasp-test-release/issues/2300
 testthat::test_that("Analysis handles too many missing values errors", {
   options <- jaspTools::analysisOptions("BayesianNetworkAnalysis")
-  options$estimator <- "gcgm"
   options$omrfUpdateMethod <- "nuts"
   options <- setNetworkVariables(options, c(contNormal = "scale", contGamma = "scale", debMiss99 = "scale"))
   results <- jaspTools::runAnalysis("BayesianNetworkAnalysis", "test.csv", options)
@@ -200,13 +199,10 @@ testthat::test_that("Analysis handles too many missing values errors", {
 
 testthat::test_that("Analysis handles too many missing values errors with grouping variable", {
   options <- jaspTools::analysisOptions("BayesianNetworkAnalysis")
-  options$estimator <- "gcgm"
   options$omrfUpdateMethod <- "nuts"
   options <- setNetworkVariables(options, c(contNormal = "scale", contGamma = "scale", debMiss80 = "scale"))
   options$groupingVariable <- "facFifty"
   options$groupingVariable.types <- "nominal"
-  options$dfprior <- 3
-  options$gprior  <- "0.5"
   results <- jaspTools::runAnalysis("BayesianNetworkAnalysis", "test.csv", options)
 
   errorMessage <- results[["results"]][["errorMessage"]]
@@ -256,7 +252,7 @@ testthat::test_that("Centrality summaries use the posterior samples only", {
 testthat::test_that("Parameter HDI plot works", {
   options <- jaspTools::analysisOptions("BayesianNetworkAnalysis")
   options <- setNetworkVariables(options, c(contNormal = "scale", contcor1 = "scale", contcor2 = "scale"))
-  options$burnin <- 100
+  options$burnin <- 1000
   options$iter   <- 500
   options$chains <- "1"
   options$omrfUpdateMethod <- "adaptive-metropolis"
@@ -330,10 +326,25 @@ testthat::test_that("Blume-Capel main effects are extracted into a table", {
                                  c(facFive = "ordinal", contBinom = "ordinal", facGender = "ordinal"),
                                  blumeCapel = c(facFive = "2"))
   options$omrfUpdateMethod <- "nuts"
-  options$burnin <- 100
+  options$burnin <- 1000
   options$iter   <- 200
   options$chains <- "1"
   options$edgeSpecificOverviewTable <- TRUE
+
+  # The headless form binds the ordinal row before its dynamic levels
+  # dropdown is populated. Supply the selected label at that boundary if
+  # it is still empty. Keep the real normalization, bgms fit and table.
+  selected <- options$variables[[1]]$levels
+  normalize <- jaspNetwork:::.bayesianNetworkAnalysisNormalizeVariableOptions
+  testthat::local_mocked_bindings(
+    .bayesianNetworkAnalysisNormalizeVariableOptions = function(options) {
+      row <- options$variables[[1]]
+      if (isTRUE(row$blumeCapel) && identical(row$levels, ""))
+        options$variables[[1]]$levels <- selected
+      normalize(options)
+    },
+    .package = "jaspNetwork"
+  )
 
   set.seed(1)
   results <- jaspTools::runAnalysis("BayesianNetworkAnalysis", "test.csv", options)
@@ -361,7 +372,7 @@ testthat::test_that("Parameter HDI table reports one row per edge", {
   options <- jaspTools::analysisOptions("BayesianNetworkAnalysis")
   options <- setNetworkVariables(options, c(contNormal = "scale", contcor1 = "scale", contcor2 = "scale"))
   options$omrfUpdateMethod <- "nuts"
-  options$burnin <- 100
+  options$burnin <- 1000
   options$iter   <- 200
   options$chains <- "1"
   options$parameterHdiTable         <- TRUE
@@ -587,7 +598,7 @@ testthat::test_that("Mixed SBM tables and plot agree with the named bgms output"
   options$betaAlpha_between <- 1
   options$betaBeta_between <- 9
   options$iter <- 80
-  options$burnin <- 40
+  options$burnin <- 1000
   options$chains <- "1"
   options$omrfUpdateMethod <- "adaptive-metropolis"
   options$setSeed <- TRUE
@@ -606,8 +617,10 @@ testthat::test_that("Mixed SBM tables and plot agree with the named bgms output"
   # The raw fit retains bgms's native order, so the reference does not reuse
   # JASP's normalization. No particular sampled partition is assumed.
   native <- bgms::extract_sbm(network$easybgmFit$packagefit)
-  expectedMatrix <- native$posterior_mean_coclustering_matrix[names(dataset), names(dataset)]
-  allocationOrder <- match(names(dataset), rownames(native$posterior_mean_coclustering_matrix))
+  nativeMatrix <- native$posterior_mean_coclustering_matrix
+  dimnames(nativeMatrix) <- lapply(dimnames(nativeMatrix), jaspSyntax::decodeColumnNames)
+  expectedMatrix <- nativeMatrix[names(dataset), names(dataset)]
+  allocationOrder <- match(names(dataset), rownames(nativeMatrix))
 
   tables <- results$results$mainContainer$collection
   coclustering <- do.call(rbind, lapply(tables$mainContainer_sbmCoclusteringTable$data, as.data.frame))
@@ -623,6 +636,7 @@ testthat::test_that("Mixed SBM tables and plot agree with the named bgms output"
                     all(c("Var1", "Var2", "value") %in% names(figure$obj$data)), results$state$figures)
   testthat::expect_length(plots, 1L)
   plotData <- plots[[1L]]$obj$data
-  pairs <- cbind(as.character(plotData$Var1), as.character(plotData$Var2))
+  pairs <- cbind(jaspSyntax::decodeColumnNames(as.character(plotData$Var1)),
+                 jaspSyntax::decodeColumnNames(as.character(plotData$Var2)))
   testthat::expect_equal(plotData$value, unname(expectedMatrix[pairs]))
 })
