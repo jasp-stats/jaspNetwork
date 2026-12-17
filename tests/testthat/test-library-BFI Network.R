@@ -59,7 +59,9 @@ test_that("NetworkAnalysis results match", {
 
   plotName <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_plotContainer"]][["collection"]][["mainContainer_plotContainer_networkPlotContainer"]][["collection"]][["mainContainer_plotContainer_networkPlotContainer_Network"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
-  jaspTools::expect_equal_plots(testPlot, "analysis-1_figure-2_")
+  # qgraph 1.10.1 draws the second copy of the legend text transparently.
+  name <- if (utils::packageVersion("qgraph") >= "1.10.1") "analysis-1_figure-2_single-label" else "analysis-1_figure-2_"
+  jaspTools::expect_equal_plots(testPlot, name)
 
 })
 

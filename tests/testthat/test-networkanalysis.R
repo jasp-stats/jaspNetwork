@@ -85,8 +85,10 @@ for (estimator in estimators) {
   type <- if (estimator %in% c("ebicGlasso", "cor", "pcor")) "ordinal" else "scale"
   options$variables.types <- rep(type, length(options$variables))
   options$estimator <- estimator
-  set.seed(1)
-  results <- jaspTools::runAnalysis("NetworkAnalysis", "BFI Network.csv", options)
+  # Reproduce the two bootstrap samples used by the references. jaspBase
+  # stopped selecting the historical sampler in 0.20.5.
+  results <- withr::with_seed(1, .rng_sample_kind = "Rounding",
+    jaspTools::runAnalysis("NetworkAnalysis", "BFI Network.csv", options))
 
   test_that(paste0(estimator, ": Centrality measures per variable table results match"), {
     table    <- results                   [["results"]][["mainContainer"]][["collection"]][["mainContainer_centralityTable"]][["data"]]
@@ -116,7 +118,9 @@ for (estimator in estimators) {
       skip("Cannot reliably test Bootstrapped edge plot for isingSampler")
     plotName <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_bootstrapContainer"]][["collection"]][["mainContainer_bootstrapContainer_EdgeStabilityPlots"]][["collection"]][["mainContainer_bootstrapContainer_EdgeStabilityPlots_Network"]][["data"]]
     testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
-    jaspTools::expect_equal_plots(testPlot, paste0(estimator, "-bootstrapped-edges"))
+    # bootnet 1.9.1 uses fixed axis expansion instead of the device aspect ratio.
+    suffix <- if (utils::packageVersion("bootnet") >= "1.9.1") "-fixed-expansion" else ""
+    jaspTools::expect_equal_plots(testPlot, paste0(estimator, "-bootstrapped-edges", suffix))
   })
 
   test_that(paste0(estimator, ": Bootstrapped centrality plot matches"), {
