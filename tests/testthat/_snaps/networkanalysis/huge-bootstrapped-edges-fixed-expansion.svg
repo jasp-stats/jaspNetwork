@@ -52,7 +52,7 @@
 <polyline points='126.39,545.11 126.39,78.63 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
 <polyline points='322.44,545.11 322.44,78.63 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
 <polyline points='518.49,545.11 518.49,78.63 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<polygon points='86.40,540.54 192.14,489.72 284.20,438.91 344.36,388.09 424.09,337.28 451.66,286.46 466.45,235.65 489.70,184.83 616.27,134.02 683.82,83.20 684.33,83.20 628.25,134.02 512.25,184.83 470.07,235.65 473.65,286.46 442.79,337.28 349.70,388.09 301.97,438.91 196.10,489.72 101.08,540.54 ' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; fill: #000000; fill-opacity: 0.10;' />
+<polygon points='86.40,540.54 192.14,489.72 284.20,438.91 344.36,388.09 424.09,337.28 451.66,286.46 466.45,235.65 489.70,184.83 616.27,134.02 683.82,83.20 684.33,83.20 628.26,134.02 512.25,184.83 470.07,235.65 473.65,286.46 442.79,337.28 349.70,388.09 301.97,438.91 196.11,489.72 101.08,540.54 ' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; fill: #000000; fill-opacity: 0.10;' />
 <polyline points='93.74,540.54 194.12,489.72 293.08,438.91 347.03,388.09 433.44,337.28 462.66,286.46 468.26,235.65 500.97,184.83 622.26,134.02 684.08,83.20 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
 <polyline points='80.58,540.54 212.46,489.72 310.25,438.91 322.44,388.09 441.32,337.28 471.59,286.46 483.83,235.65 489.55,184.83 607.72,134.02 681.10,83.20 ' style='stroke-width: 2.13; stroke: #8B0000; stroke-linecap: butt;' />
 <circle cx='80.58' cy='540.54' r='1.95' style='stroke-width: 0.71; stroke: #8B0000; stroke-opacity: 0.55; fill: #8B0000; fill-opacity: 0.55;' />
