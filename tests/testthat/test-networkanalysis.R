@@ -118,7 +118,9 @@ for (estimator in estimators) {
       skip("Cannot reliably test Bootstrapped edge plot for isingSampler")
     plotName <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_bootstrapContainer"]][["collection"]][["mainContainer_bootstrapContainer_EdgeStabilityPlots"]][["collection"]][["mainContainer_bootstrapContainer_EdgeStabilityPlots_Network"]][["data"]]
     testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
-    jaspTools::expect_equal_plots(testPlot, paste0(estimator, "-bootstrapped-edges"))
+    # bootnet 1.9.1 uses fixed axis expansion instead of the device aspect ratio.
+    suffix <- if (utils::packageVersion("bootnet") >= "1.9.1") "-fixed-expansion" else ""
+    jaspTools::expect_equal_plots(testPlot, paste0(estimator, "-bootstrapped-edges", suffix))
   })
 
   test_that(paste0(estimator, ": Bootstrapped centrality plot matches"), {
