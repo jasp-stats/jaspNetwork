@@ -1,0 +1,609 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: jaspNetwork 0.96.3\n"
+"POT-Creation-Date: 2026-10-17 02:36\n"
+"PO-Revision-Date: 2026-12-22 18:50+0000\n"
+"Last-Translator: Rauno Salupere <rauno.salupere@gmail.com>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/jasp/"
+"jaspnetwork-r/et/>\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+msgid "Summary of Network"
+msgstr "Võrgustiku kokkuvõte"
+
+msgid "Network"
+msgstr "Võrgustik"
+
+msgid "Number of nodes"
+msgstr "Sõlmede arv"
+
+msgid "Number of included edges"
+msgstr "Kaasatud servade arv"
+
+msgid "Number of excluded edges"
+msgstr "Välja jäetud servade arv"
+
+msgid "Number of edges with inconclusive evidence"
+msgstr "Ebaselge tõendusega servade arv"
+
+msgid "Sparsity"
+msgstr "Hõredus"
+
+msgid "Edge categorization is based on the inclusion criteria BF: included (BF₁₀ ≥ threshold), excluded (BF₁₀ ≤ 1/threshold), inconclusive (otherwise)."
+msgstr ""
+"Servade liigitamine põhineb kaasamiskriteeriumi BF-il: kaasatud (BF₁₀ ≥ "
+"lävend), välja jäetud (BF₁₀ ≤ 1/lävend), ebaselge (muul juhul)."
+
+msgid "Could not determine the baseline category for variable %s."
+msgstr "Võrdluskategooriat ei õnnestunud kindlaks teha, tunnus: %s."
+
+msgid "Some model type assignments refer to variables that are not part of the analysis: %s."
+msgstr "Mõni mudelitüübi määrang viitab tunnustele, mis ei kuulu analüüsi: %s."
+
+msgid "Variable %s cannot be treated as Blume-Capel because it is not ordinal."
+msgstr ""
+"Tunnust %s ei saa käsitleda Blume-Capeli tunnusena, sest see ei ole "
+"ordinaalne."
+
+msgid "The Stochastic block model edge prior is not available when Split is selected. Please use Bernoulli or Beta-binomial."
+msgstr ""
+"Servade eeljaotus Stohhastiline plokkmudel ei ole saadaval, kui on valitud "
+"Jaota. Palun kasutage Bernoulli või beetabinoomjaotust."
+
+msgid "The Beta-prime prior on the partial association parameters is not available when continuous variables are included. Please select Normal or Cauchy."
+msgstr ""
+"Osaseoste parameetrite beeta prim-eeljaotus ei ole saadaval, kui kaasatud on "
+"pidevaid tunnuseid. Palun valige normaaljaotus või Cauchy."
+
+msgid "The analysis failed with the following error message:\n%s"
+msgstr ""
+"Analüüs ebaõnnestus järgmise veateatega:\n"
+"%s"
+
+msgid "The cluster summaries could not be matched to the variables."
+msgstr "Klastrite kokkuvõtteid ei õnnestunud tunnustega vastavusse viia."
+
+msgid "The cluster allocations could not be matched to the variables."
+msgstr "Klastritesse jaotust ei õnnestunud tunnustega vastavusse viia."
+
+msgid "The posterior samples could not be matched to the variable pairs."
+msgstr ""
+"Järeljaotuse väljavõtteid ei õnnestunud tunnusepaaridega vastavusse viia."
+
+msgid "The group estimates could not be matched to the variable pairs."
+msgstr "Rühmade hinnanguid ei õnnestunud tunnusepaaridega vastavusse viia."
+
+msgid "Unsupported update method '%s'. Please select one of: adaptive-metropolis, nuts, gibbs."
+msgstr ""
+"Uuendamise meetodit '%s' ei toetata. Palun valige üks järgmistest: adaptive-"
+"metropolis, nuts, gibbs."
+
+msgid "Unsupported edge prior '%s'. Please select one of: Bernoulli, Beta-binomial, Stochastic block model."
+msgstr ""
+"Servade eeljaotust '%s' ei toetata. Palun valige üks järgmistest: Bernoulli, "
+"Beta-binomial, Stochastic block model."
+
+msgid "Group"
+msgstr "Rühm"
+
+msgid "Estimating group comparison"
+msgstr "Rühmade võrdluse hindamine"
+
+msgid "The group comparison failed with the following error message:\n%s"
+msgstr ""
+"Rühmade võrdlus ebaõnnestus järgmise veateatega:\n"
+"%s"
+
+msgid "Differences"
+msgstr "Erinevused"
+
+msgid "Estimating pooled network"
+msgstr "Koondatud võrgustiku hindamine"
+
+msgid "Pooled"
+msgstr "Koondatult"
+
+msgid "Estimating %s"
+msgstr "Hindamine: %s"
+
+msgid "Estimating network"
+msgstr "Võrgustiku hindamine"
+
+msgid "Difference network not estimated: all selected variables must be ordinal or Blume-Capel. Showing separate group estimates instead."
+msgstr ""
+"Erinevuste võrgustikku ei hinnatud: kõik valitud tunnused peavad olema "
+"ordinaalsed või Blume-Capeli tunnused. Selle asemel näidatakse eraldi "
+"rühmade hinnanguid."
+
+msgid "Minimum edge strength ignored in the network plot because it was larger than the absolute value of the strongest edge."
+msgstr ""
+"Serva minimaalset tugevust võrgustiku graafikul eirati, sest see oli suurem "
+"kui tugevaima serva absoluutväärtus."
+
+msgid "Minimum edge strength ignored in the network plot of group%1$s %2$s because it was larger than the absolute value of the strongest edge."
+msgstr ""
+"Serva minimaalset tugevust võrgustiku graafikul eirati (rühm%1$s %2$s), sest "
+"see oli suurem kui tugevaima serva absoluutväärtus."
+
+msgid "<em>Warning: </em>"
+msgstr "<em>Hoiatus: </em>"
+
+msgid "Number of different edges"
+msgstr "Erinevate servade arv"
+
+msgid "Number of equal edges"
+msgstr "Võrdsete servade arv"
+
+msgid "Posterior Probability Structure Plots"
+msgstr "Struktuuride järeltõenäosuste graafikud"
+
+msgid "Posterior Probability Structure Plot"
+msgstr "Struktuuride järeltõenäosuste graafik"
+
+msgid "Centrality measures per variable"
+msgstr "Tsentraalsuse näitajad tunnuste kaupa"
+
+msgid "Variable"
+msgstr "Tunnus"
+
+msgid "Centrality measures are standardized to z-scores across nodes and averaged over the networks sampled from the posterior."
+msgstr ""
+"Tsentraalsuse näitajad on sõlmede lõikes standarditud z-skoorideks ja "
+"keskmistatud üle järeljaotusest välja võetud võrgustike."
+
+msgid "Centrality measures are standardized to z-scores across nodes and computed on the posterior mean network."
+msgstr ""
+"Tsentraalsuse näitajad on sõlmede lõikes standarditud z-skoorideks ja "
+"arvutatud järeljaotuse keskmise võrgustiku põhjal."
+
+msgid "Betweenness"
+msgstr "Vahelisus"
+
+msgid "Closeness"
+msgstr "Lähedus"
+
+msgid "Strength"
+msgstr "Tugevus"
+
+msgid "Expected influence"
+msgstr "Oodatav mõju"
+
+msgid "Centrality Plot"
+msgstr "Tsentraalsuse graafik"
+
+msgid "Parameter HDI Plot"
+msgstr "Parameetrite HDI graafik"
+
+msgid "Parameter HDI Plots"
+msgstr "Parameetrite HDI graafikud"
+
+msgid "The difference parameter HDI plot shows the posterior mean and highest density interval (HDI) for each pairwise difference in partial association between groups. Differences are the second group minus the first: positive values indicate a stronger association in the second group; negative values indicate a stronger association in the first group."
+msgstr ""
+"Erinevusparameetrite HDI graafik näitab iga paarikaupa osaseose "
+"rühmadevahelise erinevuse järeljaotuse keskmist ja kõrgeima tihedusega "
+"vahemikku (HDI). Erinevus on teine rühm miinus esimene: positiivsed "
+"väärtused näitavad tugevamat seost teises rühmas, negatiivsed väärtused "
+"tugevamat seost esimeses rühmas."
+
+msgid "Posterior samples are required for the parameter HDI. Please ensure the model was fitted with 'save = TRUE'."
+msgstr ""
+"Parameetrite HDI jaoks on vaja järeljaotuse väljavõtteid. Palun veenduge, et "
+"mudel sobitati valikuga 'save = TRUE'."
+
+msgid "The posterior samples are not in the expected edge order. Please report this, as the parameter HDI output cannot be labelled reliably."
+msgstr ""
+"Järeljaotuse väljavõtted ei ole servade oodatud järjestuses. Palun teatage "
+"sellest, sest parameetrite HDI väljundit ei saa usaldusväärselt sildistada."
+
+msgid "%d%% HDI of Partial Association"
+msgstr "Osaseose %d%% HDI"
+
+msgid "Complexity plot"
+msgstr "Keerukuse graafik"
+
+msgid "Complexity plots"
+msgstr "Keerukuse graafikud"
+
+msgid "Complexity Plot"
+msgstr "Keerukuse graafik"
+
+msgid "Posterior Probability"
+msgstr "Järeltõenäosus"
+
+msgid "Number of edges"
+msgstr "Servade arv"
+
+msgid "Structure Plot"
+msgstr "Struktuuri graafik"
+
+msgid "Structure Plots"
+msgstr "Struktuuri graafikud"
+
+msgid "Edge Evidence Plot"
+msgstr "Servade tõenduse graafik"
+
+msgid "Edge Evidence Plots"
+msgstr "Servade tõenduse graafikud"
+
+msgid "Edge evidence probability table"
+msgstr "Servade tõenduse tõenäosustabel"
+
+msgid "Bayes factors with values of infinity indicate that the estimated posterior inclusion probability is either 1 or 0. Please see the help file for more information."
+msgstr ""
+"Lõpmatu väärtusega Bayesi faktorid näitavad, et hinnatud kaasamise "
+"järeltõenäosus on 1 või 0. Lisateavet leiate abifailist."
+
+msgid "Edge Specific Overview"
+msgstr "Servade ülevaade"
+
+msgid "difference"
+msgstr "erinevus"
+
+msgid "equal"
+msgstr "võrdne"
+
+msgid "inconclusive"
+msgstr "ebaselge"
+
+msgid "Relation"
+msgstr "Seos"
+
+msgid "Difference Estimate"
+msgstr "Erinevuse hinnang"
+
+msgid "The pairwise group differences could not be matched to the groups."
+msgstr "Paarikaupa rühmade erinevusi ei õnnestunud rühmadega vastavusse viia."
+
+msgid "%1$s − %2$s"
+msgstr "%1$s − %2$s"
+
+msgid "Difference"
+msgstr "Vahe"
+
+msgid "Posterior Diff. Prob."
+msgstr "Erin. järeltõen."
+
+msgid "Difference BF"
+msgstr "Erinevuse BF"
+
+msgid "Category"
+msgstr "Kategooria"
+
+msgid "Convergence (baseline)"
+msgstr "Koonduvus (võrdlustase)"
+
+msgid "Convergence"
+msgstr "Koonduvus"
+
+msgid "Estimate"
+msgstr "Hinnang"
+
+msgid "Difference estimates are based on the median probability model: edges with a posterior difference probability ≤ 0.5 are set to zero."
+msgstr ""
+"Erinevuste hinnangud põhinevad mediaantõenäosusega mudelil: servad, mille "
+"erinevuse järeltõenäosus on ≤ 0,5, määratakse nulliks."
+
+msgid "Group estimates are posterior means of the joint model used for the group comparison; a difference that is not set to zero equals the difference between the corresponding group estimates."
+msgstr ""
+"Rühmade hinnangud on rühmade võrdlemiseks kasutatud ühismudeli järeljaotuse "
+"keskmised; erinevus, mida ei määratud nulliks, võrdub vastavate rühmade "
+"hinnangute erinevusega."
+
+msgid "Pooled estimates come from a separate fit to the pooled data and are based on its median probability model."
+msgstr ""
+"Koondatud hinnangud pärinevad koondatud andmetele eraldi sobitatud mudelist "
+"ja põhinevad selle mediaantõenäosusega mudelil."
+
+msgid "Bayes factors with values of infinity indicate that the estimated posterior difference probability is either 1 or 0. Please see the help file for more information."
+msgstr ""
+"Lõpmatu väärtusega Bayesi faktorid näitavad, et hinnatud erinevuse "
+"järeltõenäosus on 1 või 0. Lisateavet leiate abifailist."
+
+msgid "Convergence is the R-hat (Gelman-Rubin) statistic of the baseline pairwise interactions of the joint model; the group comparison does not report a separate R-hat for the differences themselves. Values greater than about 1.01-1.05 are considered concerning. Consider increasing the number of iterations and/or chains to improve convergence."
+msgstr ""
+"Koonduvus on ühismudeli võrdlustaseme paarikaupa interaktsioonide R-hat "
+"(Gelmani-Rubini) statistik; rühmade võrdlus ei esita erinevuste endi kohta "
+"eraldi R-hat väärtust. Väärtusi, mis on suuremad kui umbes 1,01–1,05, "
+"peetakse murettekitavaks. Koonduvuse parandamiseks kaaluge iteratsioonide ja/"
+"või ahelate arvu suurendamist."
+
+msgid "Convergence is the R-hat (Gelman-Rubin) statistic, values greater than about 1.01-1.05 are considered concerning, indicating potential lack of convergence for the estimates of the pairwise interactions. Consider increasing the number of iterations and/or chains to improve convergence."
+msgstr ""
+"Koonduvus on R-hat (Gelmani-Rubini) statistik; väärtusi, mis on suuremad kui "
+"umbes 1,01–1,05, peetakse murettekitavaks, sest need viitavad paarikaupa "
+"interaktsioonide hinnangute võimalikule koondumatusele. Koonduvuse "
+"parandamiseks kaaluge iteratsioonide ja/või ahelate arvu suurendamist."
+
+msgid "Convergence is the split-chain R-hat (Gelman-Rubin) statistic, computed post hoc by splitting the posterior samples into two halves."
+msgstr ""
+"Koonduvus on poolitatud ahela R-hat (Gelmani-Rubini) statistik, mis "
+"arvutatakse tagantjärele, jagades järeljaotuse väljavõtted kaheks pooleks."
+
+msgid "included"
+msgstr "kaasatud"
+
+msgid "excluded"
+msgstr "välja jäetud"
+
+msgid "Posterior Incl. Prob."
+msgstr "Kaasam. järeltõen."
+
+msgid "Inclusion BF"
+msgstr "Kaasamise BF"
+
+msgid "Estimates are based on the median probability model: edges with a posterior inclusion probability ≤ 0.5 are set to zero."
+msgstr ""
+"Hinnangud põhinevad mediaantõenäosusega mudelil: servad, mille kaasamise "
+"järeltõenäosus on ≤ 0,5, määratakse nulliks."
+
+msgid "Convergence is the R-hat (Gelman-Rubin) statistic, with values greater than about 1.01-1.05 are considered concerning, indicating potential lack of convergence for the estimates of the pairwise interactions. Consider increasing the number of iterations to improve convergence."
+msgstr ""
+"Koonduvus on R-hat (Gelmani-Rubini) statistik; väärtusi, mis on suuremad kui "
+"umbes 1,01–1,05, peetakse murettekitavaks, sest need viitavad paarikaupa "
+"interaktsioonide hinnangute võimalikule koondumatusele. Koonduvuse "
+"parandamiseks kaaluge iteratsioonide arvu suurendamist."
+
+msgid "Convergence is the split-chain R-hat (Gelman-Rubin) statistic, computed post hoc by splitting the posterior samples into two halves. Values greater than about 1.01-1.05 are considered concerning, indicating potential lack of convergence for the estimates of the pairwise interactions. Consider increasing the number of iterations to improve convergence."
+msgstr ""
+"Koonduvus on poolitatud ahela R-hat (Gelmani-Rubini) statistik, mis "
+"arvutatakse tagantjärele, jagades järeljaotuse väljavõtted kaheks pooleks. "
+"Väärtusi, mis on suuremad kui umbes 1,01–1,05, peetakse murettekitavaks, "
+"sest need viitavad paarikaupa interaktsioonide hinnangute võimalikule "
+"koondumatusele. Koonduvuse parandamiseks kaaluge iteratsioonide arvu "
+"suurendamist."
+
+msgid "Blume-Capel Main Effects"
+msgstr "Blume-Capeli peamõjud"
+
+msgid "%s%% Credible Interval"
+msgstr "%s%% usutavusvahemik"
+
+msgid "Effect"
+msgstr "Efekt"
+
+msgid "Baseline Category"
+msgstr "Võrdluskategooria"
+
+msgid "Posterior SD"
+msgstr "Järeljaotuse SD"
+
+msgid "Lower"
+msgstr "Alumine"
+
+msgid "Upper"
+msgstr "Ülemine"
+
+msgid "The linear (α) and quadratic (β) contributions of the Blume-Capel model for the category thresholds, reported relative to the baseline category the variable was fitted with."
+msgstr ""
+"Blume-Capeli mudeli lineaarne (α) ja ruutpanus (β) kategooriate "
+"lävenditesse, esitatuna selle võrdluskategooria suhtes, millega tunnus "
+"sobitati."
+
+msgid "Linear"
+msgstr "Lineaarne"
+
+msgid "Quadratic"
+msgstr "Ruutfunktsioon"
+
+msgid "Convergence is the R-hat (Gelman-Rubin) statistic, values greater than about 1.01-1.05 are considered concerning, indicating potential lack of convergence for the estimates of the main effects. Consider increasing the number of iterations and/or chains to improve convergence."
+msgstr ""
+"Koonduvus on R-hat (Gelmani-Rubini) statistik; väärtusi, mis on suuremad kui "
+"umbes 1,01–1,05, peetakse murettekitavaks, sest need viitavad peamõjude "
+"hinnangute võimalikule koondumatusele. Koonduvuse parandamiseks kaaluge "
+"iteratsioonide ja/või ahelate arvu suurendamist."
+
+msgid "Parameter HDI Table"
+msgstr "Parameetrite HDI tabel"
+
+msgid "%d%% HDI"
+msgstr "%d%% HDI"
+
+msgid "Posterior Mean"
+msgstr "Järeljaotuse keskmine"
+
+msgid "Median Probability Model Estimate"
+msgstr "Mediaantõenäosusega mudeli hinnang"
+
+msgid "The posterior mean averages over all posterior samples, including those in which the edge is excluded, so it can be nonzero when the HDI collapses onto zero. The median probability model estimate sets edges with a posterior inclusion probability ≤ 0.5 to zero, matching the edge specific overview table."
+msgstr ""
+"Järeljaotuse keskmine on arvutatud üle kõigi järeljaotuse väljavõtete, ka "
+"nende, milles serv on välja jäetud, seega võib see nullist erineda, kuigi "
+"HDI koondub nulli. Mediaantõenäosusega mudeli hinnang määrab nulliks servad, "
+"mille kaasamise järeltõenäosus on ≤ 0,5, ja vastab servade ülevaate tabelile."
+
+msgid "Log-odds"
+msgstr "Logaritmitud šansid"
+
+msgid "Partial Correlations"
+msgstr "Osakorrelatsioonid"
+
+msgid "Cluster Allocations (Posterior Mean)"
+msgstr "Klastritesse jaotus (järeljaotuse keskmine)"
+
+msgid "Cluster Allocations (Posterior Mode)"
+msgstr "Klastritesse jaotus (järeljaotuse mood)"
+
+msgid "Cluster"
+msgstr "Klaster"
+
+msgid "Posterior Probabilities for the Number of Clusters"
+msgstr "Klastrite arvu järeltõenäosused"
+
+msgid "Number of blocks"
+msgstr "Plokkide arv"
+
+msgid "Posterior probability"
+msgstr "Järeltõenäosus"
+
+msgid "Posterior Co-clustering Matrix"
+msgstr "Kooskuuluvuse järeltõenäosuste maatriks"
+
+msgid "Cluster Bayes Factor"
+msgstr "Klastrite Bayesi faktor"
+
+msgid "Hypothesis"
+msgstr "Hüpotees"
+
+msgid "Bayes factor"
+msgstr "Bayesi faktor"
+
+msgid "Could not compute the cluster Bayes factor: %s"
+msgstr "Klastrite Bayesi faktorit ei õnnestunud arvutada: %s"
+
+msgid "Clustering vs. no clustering"
+msgstr "Klasterdumine vs klasterdumise puudumine"
+
+msgid "Co-clustering Matrix Plot"
+msgstr "Kooskuuluvuse maatriksi graafik"
+
+msgid "Co-clustering Matrix Plots"
+msgstr "Kooskuuluvuse maatriksi graafikud"
+
+msgid "Probability"
+msgstr "Tõenäosus"
+
+msgid "After binarizing the data too little variance remained in variable(s): %s."
+msgstr ""
+"Pärast andmete binaarseks teisendamist jäi tunnus(t)e dispersioon liiga "
+"väikeseks: %s."
+
+msgid "Number of non-zero edges"
+msgstr "Nullist erinevate servade arv"
+
+msgid "Data was binarized using %s."
+msgstr "Andmed teisendati binaarseks, kasutades: %s."
+
+msgid "Only the first %1$d values of %2$s were used to color nodes (%3$d provided)."
+msgstr ""
+"Sõlmede värvimiseks kasutati ainult %1$d esimest väärtust tunnusest %2$s "
+"(anti %3$d)."
+
+msgid "Bootstrapping is only done when 'Bootstrap network' is ticked and 'Number of Bootstraps' is larger than 0."
+msgstr ""
+"Bootstrap tehakse ainult siis, kui 'Tee võrgustiku bootstrap' on märgitud ja "
+"'Bootstrapide arv' on suurem kui 0."
+
+msgid "Barrat"
+msgstr "Barrat"
+
+msgid "Onnela"
+msgstr "Onnela"
+
+msgid "WS"
+msgstr "WS"
+
+msgid "Zhang"
+msgstr "Zhang"
+
+msgid "Clustering measures per variable"
+msgstr "Klasterdumise näitajad tunnuste kaupa"
+
+msgid "Clustering measures could not be computed for network%1$s: %2$s"
+msgstr "Klasterdumise näitajaid ei õnnestunud arvutada, võrgustik%1$s: %2$s"
+
+msgid "Bootstrap summary of Network"
+msgstr "Võrgustiku bootstrapi kokkuvõte"
+
+msgid "Type"
+msgstr "Tüüp"
+
+msgid "Number of bootstraps"
+msgstr "Bootstrapide arv"
+
+msgid "Clustering Plot"
+msgstr "Klasterdumise graafik"
+
+msgid "Network Plots"
+msgstr "Võrgustiku graafikud"
+
+msgid "Network Plot"
+msgstr "Võrgustiku graafik"
+
+msgid "Edge Stability"
+msgstr "Servade stabiilsus"
+
+msgid "Centrality Stability"
+msgstr "Tsentraalsuse stabiilsus"
+
+msgid "bootnet crashed with the following error message:\n%s"
+msgstr ""
+"bootneti töö katkes järgmise veateatega:\n"
+"%s"
+
+msgid "Please drag all variables to a particular type under \"Analysis options\"."
+msgstr ""
+"Palun lohistage kõik tunnused jaotises \"Analüüsi valikud\" kindla tüübi "
+"alla."
+
+msgid "Coefficient could not be standardized because the variance is too small."
+msgstr "Kordajat ei õnnestunud standardida, sest dispersioon on liiga väike."
+
+msgid "Please supply a name for both the x and y-coordinates of the layout."
+msgstr "Palun andke nimi nii paigutuse x- kui ka y-koordinaatidele."
+
+msgid "Some variables did not contain char (%s)"
+msgstr "Mõni tunnus ei sisaldanud märki (%s)"
+
+msgid "Some variables were not matched in the column names of the dataset."
+msgstr "Mõnele tunnusele ei leitud andmestiku veerunimede hulgast vastet."
+
+msgid "Supplied data for layout was not understood and instead a circle layout was used."
+msgstr ""
+"Antud paigutuse andmetest ei saadud aru, selle asemel kasutati ringpaigutust."
+
+msgid "Data supplied in %1$s AND %2$s could not be used to determine node locations."
+msgstr ""
+"Sõlmede asukohti ei õnnestunud määrata andmetest, mis on tunnustes %1$s JA "
+"%2$s."
+
+msgid "Data supplied in %s could not be used to determine node locations."
+msgstr "Sõlmede asukohti ei õnnestunud määrata andmetest, mis on tunnuses %s."
+
+msgid "%1$s %2$s Data should only contain numeric:\n                 -start with the column name of the variable.\n                 -contain an '=' to distinguish between column name and coordinate."
+msgstr ""
+"%1$s %2$s Andmed peavad olema ainult arvulised:\n"
+"                 -algama tunnuse veerunimega.\n"
+"                 -sisaldama märki '=', mis eraldab veerunime ja koordinaadi."
+
+msgid "bootnet crashed with the following error message:\n%s. <ul><li>Please check if there are variables in the network with little variance or few distinct observations.</li></ul>"
+msgstr ""
+"bootneti töö katkes järgmise veateatega:\n"
+"%s. <ul><li>Palun kontrollige, kas võrgustikus on tunnuseid, mille "
+"dispersioon on väike või millel on vähe erinevaid vaatlusi.</li></ul>"
+
+msgid "The Blume-Capel model requires at least three observed categories, but fewer were observed for %s. Please uncheck B-C to treat this variable as ordinal."
+msgid_plural "The Blume-Capel model requires at least three observed categories, but fewer were observed for %s. Please uncheck B-C to treat these variables as ordinal."
+msgstr[0] ""
+"Blume-Capeli mudel nõuab vähemalt kolme vaadeldud kategooriat, kuid neid oli "
+"vähem: %s. Selle tunnuse ordinaalsena käsitlemiseks eemaldage märge valikult "
+"B-C."
+msgstr[1] ""
+"Blume-Capeli mudel nõuab vähemalt kolme vaadeldud kategooriat, kuid neid oli "
+"vähem: %s. Nende tunnuste ordinaalsena käsitlemiseks eemaldage märge "
+"valikult B-C."
+
+msgid "The Blume-Capel model requires at least three observed categories in every group, but fewer were observed for %s. Please uncheck B-C to treat this variable as ordinal."
+msgid_plural "The Blume-Capel model requires at least three observed categories in every group, but fewer were observed for %s. Please uncheck B-C to treat these variables as ordinal."
+msgstr[0] ""
+"Blume-Capeli mudel nõuab igas rühmas vähemalt kolme vaadeldud kategooriat, "
+"kuid neid oli vähem: %s. Selle tunnuse ordinaalsena käsitlemiseks eemaldage "
+"märge valikult B-C."
+msgstr[1] ""
+"Blume-Capeli mudel nõuab igas rühmas vähemalt kolme vaadeldud kategooriat, "
+"kuid neid oli vähem: %s. Nende tunnuste ordinaalsena käsitlemiseks eemaldage "
+"märge valikult B-C."
+
+msgid "%1$s X-Coordinates for variable %2$s was not understood."
+msgid_plural "%1$s X-Coordinates for variables %2$s were not understood."
+msgstr[0] "%1$s Tunnuse %2$s X-koordinaatidest ei saadud aru."
+msgstr[1] "%1$s Tunnuste %2$s X-koordinaatidest ei saadud aru."
+
+msgid "%1$s Y-Coordinates for variable %2$s was not understood."
+msgid_plural "%1$s Y-Coordinates for variables %2$s were not understood."
+msgstr[0] "%1$s Tunnuse %2$s Y-koordinaatidest ei saadud aru."
+msgstr[1] "%1$s Tunnuste %2$s Y-koordinaatidest ei saadud aru."
